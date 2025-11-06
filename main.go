@@ -95,7 +95,17 @@ func handleProfile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fmt.Fprintf(w, "Hello, %s!", profile["displayName"])
+	// Get department
+	department := profile["department"]
+	if department == nil {
+		department = "Not provided"
+	}
+
+	// Display user information
+	fmt.Fprintf(w, "Hello, %s!\n", profile["displayName"])
+	fmt.Fprintf(w, "Email: %s\n", profile["userPrincipalName"])
+	fmt.Fprintf(w, "ID: %s\n", profile["id"])
+	fmt.Fprintf(w, "Department: %s\n", department)
 }
 
 // handleLogout clears the session and redirects to Azure AD logout endpoint
